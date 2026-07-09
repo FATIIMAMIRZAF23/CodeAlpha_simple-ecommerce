@@ -1,0 +1,251 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    /* Magical moving pastel-blue background */
+    background: linear-gradient(-45deg, #eef7fc, #cae8fa, #b3e0f2, #e6f2fa);
+    background-size: 400% 400%;
+    animation: magicGlow 15s ease infinite;
+    color: #2c3e50;
+    min-height: 100vh;
+}
+header {
+    /* Rich royal dark blue magic gradient */
+    background: linear-gradient(135deg, #0f233c 0%, #1a3a60 50%, #0a192f 100%);
+    color: #e3f4fe; /* Brighter magical sky blue text color for excellent contrast */
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 6px 25px rgba(10, 25, 47, 0.5);
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+}
+
+/* Deep sapphire blue glitter overlay for the header */
+header::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background-image: 
+        radial-gradient(circle, #5cbbf2 1px, transparent 1px),
+        radial-gradient(circle, #89cff0 1.5px, transparent 1.5px),
+        radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1px);
+    background-size: 35px 35px, 50px 50px, 60px 60px;
+    background-position: 0 0, 15px 20px, 25px 10px;
+    opacity: 0.4; /* Soft, beautiful twinkle visibility */
+    pointer-events: none;
+    animation: headerGlitter 7s linear infinite;
+}
+
+header h1 {
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 1px;
+    /* Soft white and cyan text glow */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(92, 187, 242, 0.4);
+}
+
+/* Update header links color for readability */
+header a {
+    color: #cae8fa;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 700;
+    position: relative;
+    z-index: 12;
+    transition: all 0.3s ease;
+}
+
+header a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 12px #fff, 0 0 8px #5cbbf2;
+}
+
+@keyframes headerGlitter {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(35px, 50px) rotate(360deg); }
+}
+header a:hover {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 1);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 20px;
+}
+
+h2 {
+    color: #2b628c;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Glass/Crystal slipper effect cards */
+.card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(137, 207, 240, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    /* Creates tiny diamond-like sparkle reflections */
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255,255,255,0.6) 2px, transparent 2px);
+    background-size: 20px 20px, 40px 40px;
+    background-position: 0 0, 10px 10px;
+    opacity: 0.3;
+    pointer-events: none;
+    animation: sparkleAnimation 8s linear infinite;
+}
+
+/* Extra dazzling flash effect when you hover over a card */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(137, 207, 240, 0.5), 
+                0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+.card:hover::before {
+    opacity: 0.6;
+    animation: sparkleAnimation 3s linear infinite;
+}
+
+.card img {
+    width: 100%;
+    height: 220px; /* Slightly taller for better scaling */
+    object-fit: cover; /* Zooms in to completely fill the box space */
+    
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: transparent; /* Removes any remaining background boxes */
+}
+
+.price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #2b628c;
+    margin: 12px 0;
+}
+
+button {
+    background: linear-gradient(135deg, #ffffff 0%, #d4effd 50%, #b3e0f2 100%);
+    background-size: 200% auto;
+    border: 1px solid #b3e3fc;
+    color: #224d6d;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.4s ease;
+}
+
+button:hover {
+    background-position: right center;
+    /* Adds a glowing diamond sparkle halo */
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 4px 15px rgba(92, 187, 242, 0.4);
+    border-color: #ffffff;
+}
+
+/* Auth box layout adaptation */
+.auth-box {
+    max-width: 400px;
+    margin: 60px auto;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(137, 207, 240, 0.3);
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #bde3f9;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.auth-box input:focus {
+    outline: none;
+    border-color: #5cbbf2;
+    box-shadow: 0 0 8px rgba(92, 187, 242, 0.4);
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(137, 207, 240, 0.2);
+}
+
+.detail-layout img { 
+    width: 100%; 
+    border-radius: 14px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.cart-summary {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 25px;
+    border-radius: 16px;
+    margin-top: 25px;
+    box-shadow: 0 8px 24px rgba(137, 207, 240, 0.15);
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #d4effd;
+}
+
+.cart-item button {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-left: 5px;
+}@keyframes magicGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Moves the tiny diamond dots to look like twinkling glitter */
+@keyframes sparkleAnimation {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(20px, 40px) rotate(360deg); }
+}

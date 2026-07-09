@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 onclick="window.location.href='index.html'" style="cursor:pointer">Let's Shop Baddie ⋆</h1>
+        <nav>
+            <span id="user-display"></span>
+            <a href="login.html" id="auth-link">Login</a>
+            <a href="#cart-section">🛒 Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Our Products</h2><br>
+        <div id="product-list" class="grid"></div>
+
+        <hr style="margin: 40px 0; border: 0; border-top: 1px solid #ccc;">
+
+        <h2 id="cart-section">Shopping Cart</h2>
+        <div class="cart-summary">
+            <div id="cart-items"></div>
+            <h3 style="margin-top: 15px;">Total: $<span id="cart-total">0.00</span></h3>
+            <button onclick="checkout()" style="margin-top: 15px; width: 100%">Place Order</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Load products immediately on load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
