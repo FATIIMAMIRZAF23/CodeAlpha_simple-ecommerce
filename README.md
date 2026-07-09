@@ -18,3 +18,9 @@ A beautiful, fully functional e-commerce website featuring a magical, custom-ani
 3. Install the dependencies:
    ```bash
    npm install
+1- Start the local server:
+
+Bash
+node server.js
+
+2- Open your browser and navigate to localhost
